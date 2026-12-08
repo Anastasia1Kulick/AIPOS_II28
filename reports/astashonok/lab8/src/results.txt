@@ -1,0 +1,34 @@
+macOS 26.6 (arm64)
+Nmap version 7.993 ( https://nmap.org )
+
+$ nmap -n -sn 127.0.0.1
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-07 15:22 +0300
+Nmap scan report for 127.0.0.1
+Host is up (0.00010s latency).
+Nmap done: 1 IP address (1 host up) scanned in 0.00 seconds
+
+$ nmap -n -sT -Pn -p 51227,51228,51229,51230,51231 127.0.0.1
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-07 15:22 +0300
+Nmap scan report for 127.0.0.1
+Host is up (0.00011s latency).
+
+PORT      STATE  SERVICE
+51227/tcp open   unknown
+51228/tcp open   unknown
+51229/tcp closed unknown
+51230/tcp open   unknown
+51231/tcp closed unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 0.01 seconds
+
+Local socket inventory (lsof, own fixture PID only)
+TCP LISTEN: 51227, 51228, 51230
+UDP bound: 51679, 52178, 63941
+
+Application checks
+Узел 1 | TCP 51227: open | HTTP 200 | AIPOS local HTTP fixture | UDP 51679: echo | aipos-lab8
+Узел 2 | TCP 51228: open | HTTP 200 | AIPOS local HTTP fixture | UDP 49285: connection refused
+Узел 3 | TCP 51229: closed | connection refused | UDP 52178: echo | aipos-lab8
+Узел 4 | TCP 51230: open | HTTP 200 | AIPOS local HTTP fixture | UDP 63941: no reply (timeout)
+Узел 5 | TCP 51231: closed | connection refused | UDP 49249: connection refused
+Silent UDP fixture confirmed that it received the test datagram.
