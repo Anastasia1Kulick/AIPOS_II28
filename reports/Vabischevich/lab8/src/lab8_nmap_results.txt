@@ -1,0 +1,225 @@
+ЛАБОРАТОРНАЯ РАБОТА 8. NMAP 7.92. ВАРИАНТ 3.
+Реальные выводы сканирований, выполненных на рабочей станции 192.168.100.25.
+
+======================================================================
+TCP connect, localhost
+> nmap -sT -p 1-1000 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00097s latency).
+Not shown: 997 filtered tcp ports (no-response), 1 filtered tcp ports (admin-prohibited)
+PORT    STATE SERVICE
+135/tcp open  msrpc
+445/tcp open  microsoft-ds
+
+======================================================================
+TCP SYN, localhost
+> nmap -sS -p 135,445 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00s latency).
+
+PORT    STATE SERVICE
+135/tcp open  msrpc
+445/tcp open  microsoft-ds
+
+======================================================================
+FIN, localhost
+> nmap -sF -p 135,445,80 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00s latency).
+
+PORT    STATE  SERVICE
+80/tcp  closed http
+135/tcp closed msrpc
+445/tcp closed microsoft-ds
+
+======================================================================
+Xmas, localhost
+> nmap -sX -p 135,445,80 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00s latency).
+
+PORT    STATE  SERVICE
+80/tcp  closed http
+135/tcp closed msrpc
+445/tcp closed microsoft-ds
+
+======================================================================
+NULL, localhost
+> nmap -sN -p 135,445,80 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00s latency).
+
+PORT    STATE  SERVICE
+80/tcp  closed http
+135/tcp closed msrpc
+445/tcp closed microsoft-ds
+
+======================================================================
+ACK, localhost
+> nmap -sA -p 135,445,80 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00s latency).
+
+PORT    STATE      SERVICE
+80/tcp  unfiltered http
+135/tcp unfiltered msrpc
+445/tcp unfiltered microsoft-ds
+
+======================================================================
+UDP, localhost
+> nmap -sU -p 53,123 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.0010s latency).
+
+PORT    STATE         SERVICE
+53/udp  closed        domain
+123/udp open|filtered ntp
+
+======================================================================
+Определение ОС, localhost
+> nmap -O --osscan-guess -p 135,445 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00019s latency).
+
+PORT    STATE SERVICE
+135/tcp open  msrpc
+445/tcp open  microsoft-ds
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Aggressive OS guesses: Microsoft Windows 10 1607 (96%), Microsoft Windows 10 1511 (96%), Microsoft Windows 10 1703 (96%), Microsoft Windows Server 2008 R2 (93%), Microsoft Windows Server 2008 SP2 (93%), Microsoft Windows 7 SP1 (93%), Microsoft Windows 8 (93%), Microsoft Windows 10 (93%), Microsoft Windows 10 1507 (93%), Microsoft Windows 10 1507 - 1607 (93%)
+No exact OS matches for host (test conditions non-ideal).
+Network Distance: 0 hops
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+======================================================================
+Определение версий служб, localhost
+> nmap -sT -sV -p 135,445 127.0.0.1
+======================================================================
+Nmap scan report for kubernetes.docker.internal (127.0.0.1)
+Host is up (0.00s latency).
+
+PORT    STATE SERVICE       VERSION
+135/tcp open  msrpc         Microsoft Windows RPC
+445/tcp open  microsoft-ds?
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+======================================================================
+Поиск активных хостов, 192.168.100.0/24
+> nmap -sn 192.168.100.0/24
+======================================================================
+Nmap scan report for 192.168.100.1
+Host is up (0.0070s latency).
+MAC Address: C4:B8:B4:34:18:B1 (Huawei Technologies)
+Nmap scan report for 192.168.100.15
+Host is up (0.17s latency).
+MAC Address: 30:A1:FA:BC:2E:27 (Huawei Technologies)
+Nmap scan report for 192.168.100.28
+Host is up (0.11s latency).
+MAC Address: 12:3C:43:5F:FC:09 (Unknown)
+Nmap scan report for 192.168.100.29
+Host is up (0.11s latency).
+MAC Address: 06:D5:89:6B:F5:7B (Unknown)
+Nmap scan report for 192.168.100.34
+Host is up (0.13s latency).
+MAC Address: EA:43:D0:C0:06:C3 (Unknown)
+Nmap scan report for 192.168.100.35
+Host is up (0.11s latency).
+MAC Address: AC:BA:C0:53:63:46 (Unknown)
+Nmap scan report for host.docker.internal (192.168.100.25)
+Host is up.
+
+======================================================================
+Сканирование шлюза 192.168.100.1 (-sS -sV -O)
+> nmap -sS -sV -O -p 1-1000 -T4 --host-timeout 90s 192.168.100.1
+======================================================================
+Nmap scan report for 192.168.100.1
+Host is up (0.0059s latency).
+Not shown: 995 closed tcp ports (reset)
+PORT   STATE    SERVICE VERSION
+21/tcp filtered ftp
+22/tcp filtered ssh
+23/tcp filtered telnet
+53/tcp open     domain  Unbound
+80/tcp filtered http
+MAC Address: C4:B8:B4:34:18:B1 (Huawei Technologies)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.92%E=4%D=11/25%OT=53%CT=1%CU=32439%PV=Y%DS=1%DC=D%G=Y%M=C4B8B4%
+OS:TM=6B06297B%P=i686-pc-windows-windows)SEQ(SP=FD%GCD=1%ISR=10D%TI=Z%CI=I%
+OS:II=I%TS=7)OPS(O1=M5B4ST11NW2%O2=M5B4ST11NW2%O3=M5B4NNT11NW2%O4=M5B4ST11N
+OS:W2%O5=M5B4ST11NW2%O6=M5B4ST11)WIN(W1=3890%W2=3890%W3=3890%W4=3890%W5=389
+OS:0%W6=3890)ECN(R=Y%DF=Y%T=40%W=3908%O=M5B4NNSNW2%CC=Y%Q=)T1(R=Y%DF=Y%T=40
+OS:%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=
+OS:%RD=0%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=0%Q=)T6(R=Y%DF=Y%T=40%
+OS:W=0%S=A%A=Z%F=R%O=%RD=0%Q=)T7(R=N)U1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%R
+OS:ID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+======================================================================
+192.168.100.15
+> nmap -sS -sV -p 1-1000 -T4 --host-timeout 60s 192.168.100.15
+======================================================================
+Nmap scan report for 192.168.100.15
+Host is up (0.012s latency).
+All 1000 scanned ports on 192.168.100.15 are in ignored states.
+Not shown: 1000 closed tcp ports (reset)
+MAC Address: 30:A1:FA:BC:2E:27 (Huawei Technologies)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+======================================================================
+192.168.100.28
+> nmap -sS -sV -p 1-1000 -T4 --host-timeout 60s 192.168.100.28
+======================================================================
+Nmap scan report for 192.168.100.28
+Host is up (0.14s latency).
+Not shown: 999 closed tcp ports (reset)
+PORT  STATE    SERVICE VERSION
+7/tcp filtered echo
+MAC Address: 12:3C:43:5F:FC:09 (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+======================================================================
+192.168.100.29
+> nmap -sS -sV -p 1-1000 -T4 --host-timeout 60s 192.168.100.29
+======================================================================
+Nmap scan report for 192.168.100.29
+Host is up (0.0056s latency).
+All 1000 scanned ports on 192.168.100.29 are in ignored states.
+Not shown: 1000 closed tcp ports (reset)
+MAC Address: 06:D5:89:6B:F5:7B (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+======================================================================
+192.168.100.34
+> nmap -Pn -sS -p 1-1000 -T4 --host-timeout 60s 192.168.100.34
+======================================================================
+
+
+======================================================================
+192.168.100.35
+> nmap -sS -sV -p 1-1000 -T4 --host-timeout 60s 192.168.100.35
+======================================================================
+Nmap scan report for 192.168.100.35
+Host is up (0.015s latency).
+All 1000 scanned ports on 192.168.100.35 are in ignored states.
+Not shown: 1000 closed tcp ports (reset)
+MAC Address: AC:BA:C0:53:63:46 (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
